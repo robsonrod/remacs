@@ -452,12 +452,6 @@
             nil
             t))
 
-(use-package
-  corfu-terminal
-  :config
-  (unless (display-graphic-p)
-    (corfu-terminal-mode +1)))
-
 (use-package wgrep
   :ensure t
   :after consult
@@ -986,7 +980,7 @@
 ;; vterm
 (defun remacs/vterm-project-association ()
   "Associate VTerm buffer with the current project."
-  (when-let ((project (project-current)))
+  (when-let* ((project (project-current)))
     (setq-local project-current project)))
 
 (use-package
@@ -1546,7 +1540,7 @@
 (defun remacs/delete-file-and-buffer ()
   "Kills the current buffer and deletes the file it is visiting."
   (interactive)
-  (if-let ((filename (buffer-file-name)))
+  (if-let* ((filename (buffer-file-name)))
       (when (y-or-n-p (concat "Do you really want to delete file " filename " ?"))
         (delete-file filename)
         (message "Deleted file %s." filename)
