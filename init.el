@@ -846,6 +846,13 @@
 ;; ssh
 (use-package ssh-config-mode :defer t)
 
+;; direnv
+(use-package direnv
+  :ensure t
+  :config
+  (setq direnv-always-show-summary nil)
+  (direnv-mode 1))
+
 ;; toml
 (use-package
   toml-mode
